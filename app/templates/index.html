@@ -19,10 +19,50 @@
                     {% else %}
                     <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg px-4">Get Started</a>
                     {% endif %}
-                    <a href="#" class="btn btn-outline-secondary btn-lg px-4">Documentation</a>
+                    <a href="#security-overview" class="btn btn-outline-secondary btn-lg px-4">Documentation</a>
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Security & Architecture Overview -->
+    <section id="security-overview" class="row g-4 mt-2 pb-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-2">
+                        <i class="bi bi-file-earmark-lock2-fill text-primary me-2"></i>AES-256-GCM at Rest
+                    </h5>
+                    <p class="text-muted small mb-0">
+                        Each uploaded file is encrypted with a unique 256-bit symmetric key and 96-bit nonce, written atomically under a random <code>*.enc</code> filename.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-2">
+                        <i class="bi bi-key-fill text-info me-2"></i>RSA-3072 Key Wrapping
+                    </h5>
+                    <p class="text-muted small mb-0">
+                        Document keys are wrapped per recipient using RSA-OAEP (SHA-256), enabling instant access revocation by deleting a recipient's wrapped key.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-2">
+                        <i class="bi bi-shield-check text-success me-2"></i>Tamper-Evident Audit
+                    </h5>
+                    <p class="text-muted small mb-0">
+                        Every security event is chained with SHA-256 hashes and protected by SQLite immutability triggers, paired with 5-stage document integrity checks.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 {% endblock %}

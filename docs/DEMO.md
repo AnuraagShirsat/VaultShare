@@ -57,7 +57,7 @@ flask run
 5. Click **Upload & Encrypt**.
 
 **Expected Result:**
-- Alice is redirected to `/documents` with a success alert: *"Document uploaded and encrypted successfully."*
+- Alice is redirected to `/documents` with a success alert: *"Document '<name>' successfully encrypted and stored."*
 - The document appears in Alice's "Owned Documents" table.
 
 > **What to say:**
@@ -110,7 +110,7 @@ Format-Hex $file | Select-Object -First 10
 2. On Bob's dashboard, notice "Shared With You: 2" (or more).
 3. Navigate to **Documents** (`/documents`).
 4. Locate the document Alice just shared under "Documents Shared With You".
-5. Click **Download / Decrypt**.
+5. Click **Download** (tooltip: *Decrypt & Download*).
 6. Switch back to Window 1 (Alice's Manage page) and refresh the page.
 
 **Expected Result:**
@@ -199,7 +199,7 @@ flask verify-audit
 
 **Action in Browser:**
 3. In Window 1 (Alice), go to the **Integrity** page (`/integrity`).
-4. In the "Audit Log Hash Chain" card, click **Verify Hash Chain**.
+4. In the "Audit Log Hash Chain" card, click **Verify Audit Log**.
 
 **Expected Result:**
 - `tamper_audit_demo.py` demonstrates:
