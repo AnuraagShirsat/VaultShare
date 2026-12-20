@@ -1,0 +1,108 @@
+/* ==========================================================================
+   VaultShare Design Tokens — "Cleanroom Instrument"
+   No hard-coded values in components; consume these tokens via var(--vs-*).
+   ========================================================================== */
+
+:root {
+  /* 1. Core Colour Palette (8 tokens — 1 primary accent) */
+  --vs-bg-canvas: #F4F5F7;
+  --vs-bg-surface: #FFFFFF;
+  --vs-bg-recessed: #EAECEF;
+  --vs-bg-rail: #111318;
+  --vs-border-hairline: #CFD4DC;
+  --vs-text-primary: #0F1115;
+  --vs-text-muted: #4E5663;
+  --vs-accent-signal: #D94E1F;
+
+  /* Derived Accent & Inverse Tokens */
+  --vs-accent-signal-hover: #B83D14;
+  --vs-accent-signal-active: #9B310E;
+  --vs-accent-signal-subtle: #FCEEE9;
+  --vs-text-inverse: #FFFFFF;
+  --vs-text-rail-muted: #A1A9B8;
+
+  /* Semantic Status Tokens (high-contrast projector-safe) */
+  --vs-status-pass: #0F766E;
+  --vs-status-pass-bg: #CCFBF1;
+  --vs-status-fail: #DC2626;
+  --vs-status-fail-bg: #FEE2E2;
+  --vs-status-warn: #B45309;
+  --vs-status-warn-bg: #FEF3C7;
+  --vs-status-skip: #64748B;
+  --vs-status-skip-bg: #F1F5F9;
+
+  /* 2. Typography */
+  --vs-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --vs-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --vs-text-xs: 0.75rem;      /* 12px - table headers, micro labels */
+  --vs-text-sm: 0.875rem;     /* 14px - secondary copy, table cells */
+  --vs-text-base: 0.9375rem;  /* 15px - primary body copy (projector-legible) */
+  --vs-text-lg: 1.125rem;     /* 18px - section headers */
+  --vs-text-xl: 1.375rem;     /* 22px - page titles */
+  --vs-text-2xl: 1.75rem;     /* 28px - telemetry figures */
+  --vs-text-3xl: 2.25rem;     /* 36px - hero display */
+
+  --vs-weight-regular: 400;
+  --vs-weight-medium: 500;
+  --vs-weight-semibold: 600;
+  --vs-weight-bold: 700;
+
+  --vs-leading-tight: 1.25;
+  --vs-leading-normal: 1.5;
+
+  /* 3. Spacing (4px base grid) */
+  --vs-space-1: 0.25rem;   /*  4px */
+  --vs-space-2: 0.5rem;    /*  8px */
+  --vs-space-3: 0.75rem;   /* 12px */
+  --vs-space-4: 1rem;      /* 16px */
+  --vs-space-5: 1.25rem;   /* 20px */
+  --vs-space-6: 1.5rem;    /* 24px */
+  --vs-space-8: 2rem;      /* 32px */
+  --vs-space-10: 2.5rem;   /* 40px */
+  --vs-space-12: 3rem;     /* 48px */
+
+  /* 4. Radius (sharp instrument geometry) */
+  --vs-radius-none: 0px;
+  --vs-radius-sm: 2px;
+  --vs-radius-md: 4px;
+
+  /* 5. Elevation & Borders */
+  --vs-border-width: 1px;
+  --vs-shadow-none: none;
+  --vs-shadow-modal: 0 4px 16px rgba(15, 17, 21, 0.08);
+  --vs-focus-ring: 0 0 0 2px var(--vs-bg-surface), 0 0 0 4px var(--vs-accent-signal);
+
+  /* 6. Motion */
+  --vs-duration-fast: 120ms;
+  --vs-duration-base: 180ms;
+  --vs-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* 7. Bootstrap 5.3 Token Bridge (extend without breaking Bootstrap layout) */
+  --bs-body-bg: var(--vs-bg-canvas);
+  --bs-body-color: var(--vs-text-primary);
+  --bs-body-font-family: var(--vs-font-sans);
+  --bs-font-sans-serif: var(--vs-font-sans);
+  --bs-font-monospace: var(--vs-font-mono);
+  --bs-body-font-size: var(--vs-text-base);
+  --bs-primary: var(--vs-accent-signal);
+  --bs-primary-rgb: 217, 78, 31;
+  --bs-link-color: var(--vs-accent-signal);
+  --bs-link-hover-color: var(--vs-accent-signal-hover);
+  --bs-border-color: var(--vs-border-hairline);
+  --bs-border-radius: var(--vs-radius-sm);
+  --bs-border-radius-sm: var(--vs-radius-sm);
+  --bs-border-radius-lg: var(--vs-radius-md);
+  --bs-border-radius-xl: var(--vs-radius-md);
+  --bs-secondary-color: var(--vs-text-muted);
+  --bs-success: var(--vs-status-pass);
+  --bs-danger: var(--vs-status-fail);
+  --bs-warning: var(--vs-status-warn);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vs-duration-fast: 0ms;
+    --vs-duration-base: 0ms;
+  }
+}
